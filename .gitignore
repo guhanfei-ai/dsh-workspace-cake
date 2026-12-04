@@ -1,5 +1,9 @@
 # 本地发布脚本：只在本机用，不入库
 /deploy.sh
+/deploy_agent.sh
+
+# AI 发布执行日志
+/output/deploy_agent/
 
 # 发布产物与依赖
 /dist/

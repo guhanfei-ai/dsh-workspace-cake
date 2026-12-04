@@ -1,6 +1,6 @@
 {
   "name": "dsh-workspace-cake",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": false,
   "description": "One bundle for the workspace list: right-click shortcuts, workspace pinning with a faint divider, and recency ordering of workspace groups.",
   "repository": {
@@ -38,7 +38,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.2.3-alpha.2"
+    "dsh": "^0.2.2-rc.0"
   },
   "icon": "./icon.svg",
   "license": "MIT"

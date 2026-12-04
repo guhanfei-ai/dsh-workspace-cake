@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+- `engines.dsh` 从 `^0.2.3-alpha.2` 放宽到 `^0.2.2-rc.0`：稳定频道（latest = 0.2.2-rc.5）用户不再被 engines 校验拦截，alpha 频道照旧可用。逐项核对过 `client.js` 依赖的宿主接缝，0.2.2-rc.5 里全部存在；`^0.2.2` 之所以不够，是 semver 里 `0.2.2-rc.5` 排在 `0.2.2` 之前，下界必须写到 rc。
+- README 补「支持的宿主版本」一节，说明两处 0.2.3-alpha 才有的软依赖在 0.2.2-rc 上的表现：`completionFailed` 缺失时错误色竖条不亮，`--dsw-specific-sidebar-nav-item-hover` 缺失时折叠按钮 hover 无底色，均静默降级不报错。
+- 功能代码没有变化。
+
 ## 0.2.2
 
 - `package.json` 补上 `repository` 字段，指向本仓库。只补元数据，功能没有变化。
