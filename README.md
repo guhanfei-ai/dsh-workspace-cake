@@ -4,7 +4,7 @@
 
 ## 支持的宿主版本
 
-`package.json` 声明 `engines.dsh = >=0.2.2-rc.0 <0.4.0-0`，即 dsh 0.2.2-rc.0 起到 0.4.0 之前的宿主都接受（含 0.3.x）：稳定频道（latest，现为 0.2.2-rc.5）与 alpha 频道（0.2.3-alpha.x）都能直接安装，不会被 engines 校验拦截。注意写 `^0.2.2` 是不够的——semver 里 `0.2.2-rc.5` 排在 `0.2.2` 之前，必须把下界写到 rc 才能放行稳定频道。已核对 `client.js` 用到的宿主接缝在 0.2.2-rc.5 里全部存在；唯跑完出错的「错误色竖条」依赖会话状态 `completionFailed` 字段、折叠按钮 hover 底色依赖 `--dsw-specific-sidebar-nav-item-hover` 变量，两者 0.2.3-alpha 才引入，在 0.2.2-rc 上分别表现为该竖条不亮、hover 无底色，其余功能不受影响。下界不能再往下放：右键菜单服务 `contextMenus` 与 `settings.section.icon`、`contextMenu.icon` 两个插槽从 0.2.2 才有，0.2.0 / 0.2.1 上客户端整体不会启动。0.3.0-rc.2 上已核对同一批接缝全部存在。
+`package.json` 声明 `engines.dsh = >=0.2.2-rc.0 <0.5.0-0`，即 dsh 0.2.2-rc.0 起到 0.5.0 之前的宿主都接受（含 0.3.x 与 0.4.x）：稳定频道（latest，2026-12-24 为 0.3.0-rc.4）、next 频道（0.3.0-rc.5）与 alpha 频道（0.4.0-alpha.1）都能直接安装，不会被 engines 校验拦截。注意写 `^0.2.2` 是不够的——semver 里 `0.2.2-rc.5` 排在 `0.2.2` 之前，必须把下界写到 rc 才能放行稳定频道。已核对 `client.js` 用到的宿主接缝在 0.2.2-rc.5 里全部存在；唯跑完出错的「错误色竖条」依赖会话状态 `completionFailed` 字段：0.2.2-rc 上没有这个字段，该竖条不亮，其余功能不受影响；0.3.0-rc.4 与 0.4.0-alpha.1 已有该字段。折叠按钮 hover 底色优先使用 `--dsw-specific-sidebar-nav-item-hover`，宿主没有这个变量时（0.2.2-rc.5、0.3.0-rc.4、0.4.0-alpha.1 都没有）回退到 `--dsw-alias-interactive-bg-hover`。下界不能再往下放：右键菜单服务 `contextMenus` 与 `settings.section.icon`、`contextMenu.icon` 两个插槽从 0.2.2 才有，0.2.0 / 0.2.1 上客户端整体不会启动。0.3.0-rc.2、0.3.0-rc.4 与 0.4.0-alpha.1 上已核对同一批接缝全部存在。
 
 所有开关都在 **设置 → 工作区Cake** 里（设置页左侧列表的名字就叫这个），改完即时生效，保存在浏览器本地。
 

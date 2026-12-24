@@ -1046,7 +1046,7 @@ window.__ModuleLoader__.load({
               border: none; border-radius: var(--dsw-radius-sm);
               background: transparent; color: inherit; cursor: pointer;
             }
-            #${BUTTON_ID}:hover { background: var(--dsw-specific-sidebar-nav-item-hover); color: var(--dsw-alias-label-secondary); }
+            #${BUTTON_ID}:hover { background: var(--dsw-specific-sidebar-nav-item-hover, var(--dsw-alias-interactive-bg-hover)); color: var(--dsw-alias-label-secondary); }
             #${BUTTON_ID}:active { background: var(--dsw-alias-interactive-bg-active); }
             #${BUTTON_ID}:focus-visible { outline: 2px solid var(--dsw-focus-ring-color); outline-offset: -1px; }
             #${BUTTON_ID} svg { display: block; }
